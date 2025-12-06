@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UHV Quiz App</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>UHV Quiz App</h1>
+            <p>Universal Human Values - Practice and Test</p>
+        </div>
+        
+        <div class="content" style="text-align: center;">
+            <h2>Select Mode</h2>
+            <div style="margin: 30px 0;">
+                <a href="/practice" class="btn" style="font-size: 18px; padding: 15px 30px;">
+                    Practice Mode
+                </a>
+                <a href="/test" class="btn" style="font-size: 18px; padding: 15px 30px; background: #28a745;">
+                    Test Mode
+                </a>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <p>Total Questions: {{ questions|length if questions else 0 }}</p>
+                <a href="/question_list" class="btn" style="background: #6c757d;">
+                    View All Questions
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>2025 UHV Quiz App</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Questions - UHV</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>All Questions</h1>
+            <p>Total: {{ questions|length if questions else 0 }}</p>
+        </div>
+
+        <div class="content">
+            <a href="{{ url_for('index') }}" class="btn" style="margin-bottom: 20px;">← Back to Home</a>
+
+            {% if questions %}
+                {% for q in questions %}
+                <div class="question-box">
+                    <h3>Q{{ q['Question No.'] }}: {{ q['Question'] }}</h3>
+                    <p><strong>A:</strong> {{ q['Option A'] }}</p>
+                    <p><strong>B:</strong> {{ q['Option B'] }}</p>
+                    <p><strong>C:</strong> {{ q['Option C'] }}</p>
+                    <p><strong>D:</strong> {{ q['Option D'] }}</p>
+                    <p style="color: green;"><strong>Answer:</strong> {{ q['Answer'] }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No questions found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

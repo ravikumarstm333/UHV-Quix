@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Mode - UHV</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Practice Mode</h1>
+            <p>Start from question: {{ start }}</p>
+        </div>
+
+        <div class="content">
+            <form method="POST" style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+                <label>Go to question:</label>
+                <input type="number" name="start" value="{{ start }}" min="1" max="{{ total if total else 1 }}">
+                <button type="submit" class="btn">Go</button>
+            </form>
+
+            {% if questions %}
+            {% for q in questions %}
+            <div class="question-box">
+                <h3>Q{{ loop.index + start - 1 }}: {{ q['Question'] }}</h3>
+                <div class="options">
+                    <label><strong>A:</strong> {{ q['Option A'] }}</label><br>
+                    <label><strong>B:</strong> {{ q['Option B'] }}</label><br>
+                    <label><strong>C:</strong> {{ q['Option C'] }}</label><br>
+                    <label><strong>D:</strong> {{ q['Option D'] }}</label><br>
+                </div>
+                <p style="color: green; margin-top: 10px;">
+                    <strong>Answer:</strong> {{ q['Answer'] }}
+                </p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No questions available.</p>
+            {% endif %}
+
+            <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                <a href="/" class="btn">Home</a>
+                <div>
+                    {% if start > 1 %}
+                    <form method="POST" style="display: inline;">
+                        <input type="hidden" name="start" value="{{ start - 1 }}">
+                        <button type="submit" class="btn">Previous</button>
+                    </form>
+                    {% endif %}
+
+                    {% if start < total %} <form method="POST" style="display: inline;">
+                        <input type="hidden" name="start" value="{{ start + 1 }}">
+                        <button type="submit" class="btn">Next</button>
+                        </form>
+                        {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mode - UHV</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Test Mode</h1>
+            <p>30 Random Questions | Time: 60 min</p>
+        </div>
+
+        <div class="content">
+            <form id="testForm" action="/submit_test" method="POST">
+                {% if questions %}
+                {% for q in questions %}
+                <div class="question-box">
+                    <h3>Q{{ loop.index }}: {{ q['Question'] }}</h3>
+                    <input type="hidden" name="c{{ loop.index0 }}" value="{{ q['Answer'] }}">
+
+                    <div class="options">
+                        <label>
+                            <input type="radio" name="q{{ loop.index0 }}" value="A" required>
+                            <strong>A:</strong> {{ q['Option A'] }}
+                        </label>
+                        <label>
+                            <input type="radio" name="q{{ loop.index0 }}" value="B">
+                            <strong>B:</strong> {{ q['Option B'] }}
+                        </label>
+                        <label>
+                            <input type="radio" name="q{{ loop.index0 }}" value="C">
+                            <strong>C:</strong> {{ q['Option C'] }}
+                        </label>
+                        <label>
+                            <input type="radio" name="q{{ loop.index0 }}" value="D">
+                            <strong>D:</strong> {{ q['Option D'] }}
+                        </label>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>Error loading test. Please try again.</p>
+                {% endif %}
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <button type="submit" class="btn" style="background: #28a745; padding: 15px 40px; font-size: 18px;">
+                        Submit Test
+                    </button>
+                    <a href="/" class="btn" style="background: #dc3545;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

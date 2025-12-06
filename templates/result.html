@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Result - UHV</title>
+    <link rel="stylesheet" href="static\style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Test Result</h1>
+            <p>Your Performance</p>
+        </div>
+
+        <div class="content">
+            <div class="score">
+                {{ score }}/{{ total }}
+            </div>
+
+            {% set percentage = (score/total*100) if total > 0 else 0 %}
+            <h2 style="text-align: center; color: #4a6fa5;">
+                {{ "%.1f"|format(percentage) }}%
+            </h2>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <p>
+                    Correct: {{ score }} |
+                    Wrong: {{ total - score }} |
+                    Total: {{ total }}
+                </p>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="/test" class="btn">Take Test Again</a>
+                <a href="/practice" class="btn" style="background: #6c757d;">Practice Mode</a>
+                <a href="/" class="btn" style="background: #17a2b8;">Home</a>
+            </div>
+
+            {% if results %}
+            <div style="margin-top: 20px;">
+                <h3>Details:</h3>
+                {% for result in results %}
+                <div class="question-box" style="padding: 10px; margin-bottom: 10px;">
+                    <p><strong>Question {{ loop.index }}:</strong></p>
+                    <p>Your Answer: {{ result.user_answer }}</p>
+                    <p>Correct Answer: {{ result.correct_answer }}</p>
+                    {% if result.is_correct %}
+                    <p style="color: green;">✓ Correct</p>
+                    {% else %}
+                    <p style="color: red;">✗ Wrong</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
